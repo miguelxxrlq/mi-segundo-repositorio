@@ -1,0 +1,155 @@
+/* --- ESTILO DEADPOOL --- */
+
+/* Fuente con estilo de cómic */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Permanent+Marker&display=swap');
+
+:root {
+    --rojo-dp: #c60101;
+    --negro-dp: #171717;
+    --blanco-ojos: #ffffff;
+    --amarillo-comic: #f7e214; /* Color de sus burbujas de pensamiento */
+}
+
+body {
+    background-color: var(--negro-dp);
+    /* Fondo con puntos tipo impresión de cómic antiguo */
+    background-image: radial-gradient(#333 10%, transparent 10%);
+    background-size: 20px 20px;
+    font-family: 'Permanent Marker', cursive;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    color: var(--blanco-ojos);
+}
+
+.container {
+    background-color: var(--rojo-dp);
+    width: 400px;
+    padding: 30px;
+    border: 8px solid var(--negro-dp);
+    border-radius: 20px;
+    box-shadow: 15px 15px 0px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de máscara en el título */
+h1 {
+    font-family: 'Bangers', cursive;
+    font-size: 3rem;
+    text-align: center;
+    color: var(--blanco-ojos);
+    text-shadow: 4px 4px 0px var(--negro-dp);
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+/* El input parece una nota pegada o un cuadro de texto de cómic */
+input#taskInput {
+    flex: 1;
+    padding: 12px;
+    border: 3px solid var(--negro-dp);
+    background-color: var(--amarillo-comic);
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.1em;
+    color: var(--negro-dp);
+    transform: rotate(-1deg); /* Un poco torcido para dar actitud */
+}
+
+button#addBtn {
+    background-color: var(--negro-dp);
+    color: var(--blanco-ojos);
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Bangers', cursive;
+    font-size: 1.5em;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button#addBtn:hover {
+    transform: scale(1.1) rotate(3deg);
+    background-color: #333;
+    color: var(--amarillo-comic);
+}
+
+/* Filtros */
+.filters {
+    display: flex;
+    gap: 5px;
+    margin: 20px 0;
+}
+
+.filters button {
+    flex: 1;
+    background: var(--negro-dp);
+    border: 2px solid var(--blanco-ojos);
+    color: var(--blanco-ojos);
+    font-family: 'Permanent Marker', cursive;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.filters button:hover {
+    background: var(--blanco-ojos);
+    color: var(--negro-dp);
+}
+
+/* Lista de tareas */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: var(--negro-dp);
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 8px solid var(--blanco-ojos);
+}
+
+li span {
+    cursor: pointer;
+    font-size: 1.2em;
+}
+
+.completed {
+    text-decoration: line-through;
+    opacity: 0.5;
+    border-left-color: var(--amarillo-comic);
+}
+
+/* Botones de acción */
+li button {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    filter: grayscale(1) brightness(2);
+}
+
+li button:hover {
+    filter: none;
+    transform: scale(1.3);
+}
+
+/* Contador inferior */
+p {
+    text-align: center;
+    font-family: 'Bangers', cursive;
+    font-size: 1.8em;
+    color: var(--negro-dp);
+    margin-top: 20px;
+    background: var(--amarillo-comic);
+    display: inline-block;
+    width: 100%;
+    transform: rotate(1deg);
+}
+
+#pendingCount {
+    color: var(--rojo-dp);
+}
